@@ -4,29 +4,34 @@ API REST moderne et performante pour la gestion de tâches, développée avec Fa
 Fonctionnalités principales
 CRUD complet sur les tâches : création, lecture, mise à jour, suppression
 
-Intégration SQLAlchemy ORM avec PostgreSQL
+Intégration avec SQLAlchemy ORM pour une gestion fluide de la base de données PostgreSQL
 
 Validation stricte des données via Pydantic
 
-Documentation automatique et interactive (Swagger UI & ReDoc)
+Documentation automatique et interactive avec Swagger UI et ReDoc
 
-Tests automatisés avec Pytest, couverture de tests incluse
+Tests automatisés avec Pytest, incluant rapport de couverture
 
-Gestion simple des erreurs avec retours HTTP standards
+Gestion simple et standardisée des erreurs avec codes HTTP appropriés
 
-Installation et Configuration
+Installation & Configuration
 1. Cloner le dépôt
 bash
 Copier le code
 git clone <URL_DU_DEPOT>
 cd todo-api
 2. Créer et activer un environnement virtuel
+Linux / MacOS :
+
 bash
 Copier le code
 python -m venv venv
-# Linux / MacOS
 source venv/bin/activate
-# Windows
+Windows :
+
+bash
+Copier le code
+python -m venv venv
 venv\Scripts\activate
 3. Installer les dépendances
 bash
@@ -37,20 +42,24 @@ Installer et configurer PostgreSQL
 
 Créer une base de données dédiée
 
-Modifier la variable DATABASE_URL dans main.py ou .env pour pointer vers votre base (exemple postgresql://user:password@localhost/dbname)
+Modifier la variable DATABASE_URL dans main.py ou dans un fichier .env pour pointer vers votre base, par exemple :
 
-Lancer l’application
+bash
+Copier le code
+postgresql://user:password@localhost/dbname
+Lancement de l’application
 bash
 Copier le code
 uvicorn main:app --reload
-L’API sera disponible sur : http://127.0.0.1:8000
+L’API sera accessible à l’adresse :
+http://127.0.0.1:8000
 
-Documentation Interactive
-Swagger UI (API Explorer) : http://127.0.0.1:8000/docs
+Documentation interactive
+Swagger UI (explorateur d’API) : http://127.0.0.1:8000/docs
 
-ReDoc (Documentation lisible) : http://127.0.0.1:8000/redoc
+ReDoc (documentation lisible) : http://127.0.0.1:8000/redoc
 
-Endpoints Disponibles
+Endpoints disponibles
 Méthode	URL	Description
 POST	/tasks	Créer une nouvelle tâche
 GET	/tasks	Récupérer toutes les tâches
@@ -58,9 +67,8 @@ GET	/tasks/{id}	Récupérer une tâche par ID
 PUT	/tasks/{id}	Mettre à jour une tâche
 DELETE	/tasks/{id}	Supprimer une tâche
 
-Exemple d’utilisation
+Exemples d’utilisation
 Créer une tâche
-
 http
 Copier le code
 POST /tasks
@@ -71,7 +79,6 @@ Content-Type: application/json
   "description": "Acheter du pain et du lait"
 }
 Mettre à jour une tâche
-
 http
 Copier le code
 PUT /tasks/1
@@ -81,19 +88,16 @@ Content-Type: application/json
   "title": "Faire les courses",
   "completed": true
 }
-Tests Automatisés
-Lancer les tests :
-
+Tests automatisés
+Lancer les tests
 bash
 Copier le code
 pytest
-Lancer les tests avec rapport de couverture :
-
+Lancer les tests avec rapport de couverture
 bash
 Copier le code
 pytest --cov=.
-Générer un rapport HTML des tests (avec pytest-html installé) :
-
+Générer un rapport HTML des tests (avec pytest-html installé)
 bash
 Copier le code
 pytest --html=rapport_tests.html
@@ -101,14 +105,14 @@ Structure du projet
 bash
 Copier le code
 todo-api/
-├── main.py             # Application principale FastAPI
-├── models.py           # Définition des modèles SQLAlchemy
-├── schemas.py          # Schémas Pydantic pour validation/serialisation
-├── database.py         # Configuration de la base de données
-├── test_main.py        # Tests automatisés Pytest
-├── requirements.txt    # Dépendances Python
-├── README.md           # Documentation projet
-└── .gitignore          # Fichiers ignorés par Git
+├── main.py          # Application principale FastAPI
+├── models.py        # Modèles SQLAlchemy
+├── schemas.py       # Schémas Pydantic pour validation/serialisation
+├── database.py      # Configuration base de données
+├── test_main.py     # Tests automatisés Pytest
+├── requirements.txt # Dépendances Python
+├── README.md        # Documentation projet
+└── .gitignore       # Fichiers ignorés par Git
 Technologies utilisées
 FastAPI : Framework web asynchrone, rapide et moderne
 
@@ -121,3 +125,14 @@ Pydantic : Validation et sérialisation des données
 Pytest : Tests unitaires et d’intégration
 
 Uvicorn : Serveur ASGI performant
+
+Améliorations possibles
+Ajout d’authentification JWT et gestion utilisateurs
+
+Pagination et filtrage des tâches
+
+Gestion des migrations de base avec Alembic
+
+Conteneurisation avec Docker
+
+Intégration d’un pipeline CI/CD (GitHub Actions, GitLab CI…)
